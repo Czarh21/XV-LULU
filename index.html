@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XV Años - Melani & Romina</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Georgia", serif;
+        overflow-x: hidden;
+        background: #f5f5f5;
+      }
+
+      .page {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .page img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      /* Countdown Section */
+      .countdown-section {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #7f0000 0%, #a52a2a 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .countdown-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(122, 155, 119, 0.1) 0%,
+          transparent 70%
+        );
+        animation: pulse 8s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .countdown-title {
+        font-size: 2.5rem;
+        color: #fff;
+        margin-bottom: 1rem;
+        text-align: center;
+        font-family: "Georgia", serif;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        z-index: 1;
+      }
+
+      .countdown-subtitle {
+        font-size: 1.2rem;
+        color: #7a9b77;
+        margin-bottom: 3rem;
+        text-align: center;
+        z-index: 1;
+      }
+
+      .countdown-container {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        z-index: 1;
+      }
+
+      .countdown-item {
+        background: rgba(255, 255, 255, 0.95);
+        border: 3px solid #7a9b77;
+        border-radius: 15px;
+        padding: 1.5rem;
+        min-width: 100px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .countdown-item:hover {
+        transform: translateY(-5px);
+      }
+
+      .countdown-number {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #7f0000;
+        display: block;
+        line-height: 1;
+      }
+
+      .countdown-label {
+        font-size: 0.9rem;
+        color: #7a9b77;
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* Direction Buttons Overlay */
+      .direction-buttons {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .btn-direction {
+        position: absolute;
+        background: rgba(122, 155, 119, 0.8);
+        border: 2px solid #7a9b77;
+        cursor: pointer;
+        pointer-events: all;
+        z-index: 10;
+        padding: 12px 23px; /* Volvemos a usar padding para el ancho */
+        border-radius: 23px;
+        /* width: 145px; */ /* <-- Eliminamos el ancho fijo */
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .btn-direction:hover {
+        background: rgba(122, 155, 119, 1);
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-iglesia {
+        top: 61%;
+        top: 60%; /* <-- He ajustado este valor para mover el botón hacia arriba */
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 134px; /* <-- Añadimos un ancho mínimo para igualarlos */
+      }
+
+      .btn-recepcion {
+        top: 73%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* Notas Button and Modal */
+      .notas-button {
+        position: absolute;
+        bottom: 7%; /* <-- He reducido este valor para bajar el botón */
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(122, 155, 119, 0.8);
+        border: 2px solid #7a9b77;
+        cursor: pointer;
+        z-index: 10;
+        padding: 12px 30px;
+        border-radius: 25px;
+        color: white;
+        font-size: 1rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      .notas-button:hover {
+        background: rgba(122, 155, 119, 1);
+        transform: translateX(-50%) scale(1.05);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .asistencia-button {
+        position: absolute;
+        bottom: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(122, 155, 119, 0.8);
+        border: 2px solid #7a9b77;
+        cursor: pointer;
+        z-index: 10;
+        padding: 15px 40px;
+        border-radius: 30px;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .asistencia-button:hover {
+        background: rgba(122, 155, 119, 1);
+        transform: translateX(-50%) scale(1.05);
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-content {
+        background: linear-gradient(135deg, #7f0000 0%, #a52a2a 100%);
+        margin: 15% auto;
+        padding: 2.5rem;
+        border: 3px solid #7a9b77;
+        border-radius: 20px;
+        width: 85%;
+        max-width: 400px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        animation: slideDown 0.4s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .modal-content h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        color: #7a9b77;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .modal-content p {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        margin-bottom: 0.5rem;
+      }
+
+      .close-modal {
+        background: #7a9b77;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .close-modal:hover {
+        background: #5a7b57;
+        transform: scale(1.05);
+      }
+
+      /* Music Player */
+      .music-player {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 999;
+        background: rgba(127, 0, 0, 0.9);
+        border: 2px solid #7a9b77;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .music-player:hover {
+        transform: scale(1.1);
+        background: rgba(127, 0, 0, 1);
+      }
+
+      .music-player svg {
+        fill: white;
+        width: 24px;
+        height: 24px;
+      }
+
+      .music-player.playing {
+        animation: rotate 3s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .countdown-title {
+          font-size: 2rem;
+        }
+
+        .countdown-number {
+          font-size: 2.5rem;
+        }
+
+        .countdown-item {
+          min-width: 80px;
+          padding: 1rem;
+        }
+
+        .modal-content {
+          width: 90%;
+          padding: 2rem;
+        }
+
+        .modal-content h2 {
+          font-size: 1.5rem;
+        }
+
+        .modal-content p {
+          font-size: 1.1rem;
+        }
+      }
+
+      /* Welcome Screen */
+      #welcomeScreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://emiliapereyra.myapponline.app/apiv3/section/72280258/Portada.png') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        flex-direction: column;
+      }
+
+      #welcomeScreen h1 {
+        display: none;
+      }
+
+      #welcomeScreen p {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Welcome Screen with Start Button -->
+    <div
+      id="welcomeScreen"
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://emiliapereyra.myapponline.app/apiv3/section/72280258/Portada.png') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        flex-direction: column;
+      "
+    >
+      <h1
+        style="
+          color: white;
+          font-size: 3rem;
+          margin-bottom: 2rem;
+          text-align: center;
+          font-family: Georgia, serif;
+        "
+      >
+        XV Años
+      </h1>
+      <p
+        style="
+          color: #7a9b77;
+          font-size: 1.5rem;
+          margin-bottom: 3rem;
+          text-align: center;
+        "
+      >
+        Melani & Romina
+      </p>
+      <button
+        id="startButton"
+        onclick="startExperience()"
+        style="
+          background: #7a9b77;
+          color: white;
+          border: none;
+          padding: 15px 40px;
+          border-radius: 30px;
+          font-size: 1.2rem;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        "
+      >
+        Comenzar
+      </button>
+    </div>
+
+    <!-- Page 1: Cover -->
+    <div class="page">
+      <img
+        src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/1.png"
+        alt="Melani & Romina - Portada"
+      />
+    </div>
+
+    <!-- Countdown Section -->
+    <div class="countdown-section">
+      <h1 class="countdown-title">Cuenta Regresiva</h1>
+      <p class="countdown-subtitle">Para nuestro gran día</p>
+      <div class="countdown-container">
+        <div class="countdown-item">
+          <span class="countdown-number" id="days">0</span>
+          <span class="countdown-label">Días</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="hours">0</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="minutes">0</span>
+          <span class="countdown-label">Minutos</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="seconds">0</span>
+          <span class="countdown-label">Segundos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 2: Event Details with Direction Buttons -->
+    <div class="page">
+      <img
+        src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/eventos.png"
+        alt="Detalles del Evento"
+      />
+      <div class="direction-buttons">
+        <button
+          class="btn-direction btn-iglesia"
+          onclick="openMap('iglesia')"
+          aria-label="Ver ubicación de la iglesia"
+        >
+          Iglesia
+        </button>
+        <button
+          class="btn-direction btn-recepcion"
+          onclick="openMap('recepcion')"
+          aria-label="Ver ubicación de la recepción"
+        >
+          Recepción
+        </button>
+      </div>
+    </div>
+
+    <!-- Page 3: Message -->
+    <div class="page">
+      <img
+        src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/Mensaje6.png"
+        alt="Mensaje"
+      />
+    </div>
+
+    <!-- Page 4: Dress Code with Notas Button -->
+    <div class="page">
+      <img
+        src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/Notas.png"
+        alt="Código de Vestimenta"
+      />
+      <button
+        class="notas-button"
+        onclick="openNotas()"
+        aria-label="Ver notas importantes"
+      >Notas +</button>
+    </div>
+
+    <!-- Page 5: Memories -->
+    <div class="page">
+      <img
+        src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/5.png"
+        alt="Recuerdos"
+      />
+    </div>
+
+    <!-- Page 6: Padrinos -->
+    <div class="page">
+      <img
+        src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/Padrinos.png"
+        alt="Padrinos"
+      />
+    </div>
+
+    <!-- Page 7: Gifts -->
+    <div class="page">
+      <img
+        src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/7.png"
+        alt="Regalos"
+      />
+    </div>
+
+    <!-- Page 8: Asistencia -->
+    <div class="page">
+      <img
+        src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/Asistencia.png"
+        alt="Asistencia"
+      />
+      <a
+        href="https://forms.gle/bhGY4R75Dr6h1vZx7"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="asistencia-button"
+      >
+        Confirma tu asistencia
+      </a>
+    </div>
+
+    <!-- Notas Modal -->
+    <div id="notasModal" class="modal">
+      <div class="modal-content">
+        <h2>Notas Importantes</h2>
+        <p>Confirma tu asistencia al final de la invitacion</p>
+        <p>!!No faltes!!</p>
+        <button class="close-modal" onclick="closeNotas()">Entendido</button>
+      </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer" onclick="toggleMusic()">
+      <svg id="playIcon" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <svg id="pauseIcon" style="display: none" viewBox="0 0 24 24">
+        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
+      </svg>
+    </div>
+
+    <!-- Audio Element (You'll need to add your music file) -->
+    <audio id="backgroundMusic" loop>
+      <source src="https://emiliapereyra.myapponline.app/apiv3/section/72280258/MaBelleEvangeline-Release.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      // Countdown Timer
+      const eventDate = new Date("February 21, 2026 14:00:00").getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+
+        if (distance < 0) {
+          document.getElementById("days").textContent = "0";
+          document.getElementById("hours").textContent = "0";
+          document.getElementById("minutes").textContent = "0";
+          document.getElementById("seconds").textContent = "0";
+        }
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Direction Buttons
+      function openMap(type) {
+        if (type === "iglesia") {
+          window.open(
+            "https://www.google.com/maps/place/Parroquia+de+Santa+Mar%C3%ADa+Magdalena+de+Atlicpac,+Av.+Ignacio+Manuel+Altamirano+Manzana+020,+Col.+La+Magdalena+Atlicpac,+56525+La+Magdalena+Atlicpac,+M%C3%A9x./@19.3668981,-98.9517049,17z/data=!4m6!3m5!1s0x85d1e26bd05a6d25:0xa8502f7f9816d759!8m2!3d19.3668981!4d-98.9517049!16s%2Fg%2F11bxfg7k5m",
+            "_blank"
+          );
+        } else if (type === "recepcion") {
+          window.open(
+            "https://www.google.com/maps/place/C.+de+Lerdo+6,+Bosques+de+la+Magdalena,+56525+Ciudad+de+M%C3%A9xico,+M%C3%A9x./@19.3668981,-98.9517049,17z",
+            "_blank"
+          );
+        }
+      }
+
+      // Notas Modal
+      function openNotas() {
+        document.getElementById("notasModal").style.display = "block";
+      }
+
+      function closeNotas() {
+        document.getElementById("notasModal").style.display = "none";
+      }
+
+      window.onclick = function (event) {
+        const modal = document.getElementById("notasModal");
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      // Music Player
+      const audio = document.getElementById("backgroundMusic");
+      const musicPlayer = document.getElementById("musicPlayer");
+      const playIcon = document.getElementById("playIcon");
+      const pauseIcon = document.getElementById("pauseIcon");
+      let isPlaying = false;
+
+      function toggleMusic() {
+        if (isPlaying) {
+          audio.pause();
+          playIcon.style.display = "block";
+          pauseIcon.style.display = "none";
+          musicPlayer.classList.remove("playing");
+        } else {
+          audio.play().catch((e) => {
+            console.log("Error playing audio:", e);
+          });
+          playIcon.style.display = "none";
+          pauseIcon.style.display = "block";
+          musicPlayer.classList.add("playing");
+        }
+        isPlaying = !isPlaying;
+      }
+
+      // Start Experience
+      function startExperience() {
+        document.getElementById("welcomeScreen").style.display = "none";
+        audio.play().catch((e) => {
+          console.log("Error playing audio:", e);
+        });
+        isPlaying = true;
+        playIcon.style.display = "none";
+        pauseIcon.style.display = "block";
+        musicPlayer.classList.add("playing");
+      }
+
+      // Remover auto-play
+      window.addEventListener("load", () => {
+        // Auto-play fue removido
+      });
+    </script>
+  </body>
+</html>
